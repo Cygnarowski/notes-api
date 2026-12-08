@@ -46,10 +46,30 @@ Make sure you have installed:
 - git clone https://github.com/cygnarowski/notes-api.git
 - cd notes-api
 
-*Install Dependencies*
+### Install Dependencies
 - npm install
 
-*Run the application*
+### Environment variables
+
+Create a .env file in the root directory based on .env-example.
+```
+DATABASE=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+PORT=3000
+```
+
+Required environment variables:
+
+DATABASE - MongoDB connection string.
+
+JWT_SECRET - secret key used to sign and verify JWT tokens.
+
+Optional environment variables:
+
+PORT - port on which the server runs. Optional, defaults to 3000.
+
+
+### Run the application*
 - npm start
 
 The application will be available at: http://localhost:3000
