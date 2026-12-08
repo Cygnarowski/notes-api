@@ -3,9 +3,6 @@ const Schema = mongoose.Schema;
 
 const noteSchema = new Schema(
   {
-    id: {
-      type: String,
-    },
     title: {
       type: String,
       required: [true, "Field is required"],

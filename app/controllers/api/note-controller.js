@@ -19,7 +19,6 @@ class NoteController {
   createNote = async (req, res, next) => {
     try {
       const note = new Note({
-        id: req.body._id,
         title: req.body.title,
         content: req.body.content,
         tag: req.body.tag,

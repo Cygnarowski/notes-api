@@ -7,7 +7,6 @@ export const createNoteSchema = z.object({
       .string()
       .min(3, "Content is required")
       .max(200, "Content is to long"),
-    id: z.number().optional(),
     tag: z.array(z.string().optional()).optional(),
     status: z.boolean("Status is required"),
     owner: z.string().optional(),
