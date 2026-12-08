@@ -16,6 +16,7 @@ import {
 import userController from "../controllers/api/user-controller.js";
 import authorizeUser from "../middlewares/authorize-user-middleware.js";
 import loginRateLimiterMiddleware from "../middlewares/login-rate-limiter-middleware.js";
+import registerRateLimiterMiddleware from "../middlewares/register-rate-limiter-middleware.js";
 
 const router = new express.Router();
 
@@ -51,7 +52,12 @@ router.get(
   noteController.showNotes,
 );
 
-router.post("/users", validate(createUserSchema), userController.createUser);
+router.post(
+  "/users",
+  registerRateLimiterMiddleware,
+  validate(createUserSchema),
+  userController.createUser,
+);
 router.post(
   "/login",
   loginRateLimiterMiddleware,
